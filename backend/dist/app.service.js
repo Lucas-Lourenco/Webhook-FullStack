@@ -37,6 +37,12 @@ let AppService = class AppService {
     async findAll() {
         return this.webhookModel.find().exec();
     }
+    async update(id, data) {
+        return this.webhookModel.findByIdAndUpdate(id, data, { new: true }).exec();
+    }
+    async delete(id) {
+        return this.webhookModel.findByIdAndDelete(id).exec();
+    }
 };
 exports.AppService = AppService;
 exports.AppService = AppService = __decorate([

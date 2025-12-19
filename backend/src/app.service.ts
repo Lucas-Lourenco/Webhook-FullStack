@@ -7,7 +7,7 @@ import { Webhook } from './webhook.schema';
 export class AppService {
   constructor(
     @InjectModel(Webhook.name) private webhookModel: Model<Webhook>,
-  ) {}
+  ) { }
 
   getHello(): string {
     return 'Hello World!';
@@ -27,5 +27,13 @@ export class AppService {
 
   async findAll(): Promise<Webhook[]> {
     return this.webhookModel.find().exec();
+  }
+
+  async update(id: string, data: any) {
+    return this.webhookModel.findByIdAndUpdate(id, data, { new: true }).exec();
+  }
+
+  async delete(id: string) {
+    return this.webhookModel.findByIdAndDelete(id).exec();
   }
 }

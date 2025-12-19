@@ -49,8 +49,9 @@ exports.AppController = void 0;
 const common_1 = require("@nestjs/common");
 const app_service_1 = require("./app.service");
 const z = __importStar(require("zod"));
+const zod_validation_pipe_1 = require("./zod-validation.pipe");
 const WebhookSchemaValidation = z.object({
-    phone: z.string().min(10, 'Phone number is too short').max(12, 'Phone number is too long'),
+    phone: z.string().min(10, 'Phone number is too short').max(12, 'Phone number is too long').regex(/^[0-9]+$/, "Phone number must contain only digits"),
     message: z.string().nonempty('Message cannot be empty'),
 });
 let AppController = class AppController {
@@ -68,16 +69,13 @@ let AppController = class AppController {
         return this.appService.findAll();
     }
     async processWebhook(body) {
-        try {
-            const validatedData = WebhookSchemaValidation.parse(body);
-            const result = await this.appService.processWebhook(validatedData);
-            return result;
-        }
-        catch (error) {
-            const errorMessage = error.issues?.[0]?.message || 'Data validation failed';
-            console.log('Validation error:', errorMessage);
-            throw new common_1.BadRequestException('Validation error: ' + errorMessage);
-        }
+        return this.appService.processWebhook(body);
+    }
+    async update(id, body) {
+        return this.appService.update(id, body);
+    }
+    async remove(id) {
+        return this.appService.delete(id);
     }
 };
 exports.AppController = AppController;
@@ -101,11 +99,28 @@ __decorate([
 ], AppController.prototype, "getAllMessages", null);
 __decorate([
     (0, common_1.Post)('webhook'),
+    (0, common_1.UsePipes)(new zod_validation_pipe_1.ZodValidationPipe(WebhookSchemaValidation)),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "processWebhook", null);
+__decorate([
+    (0, common_1.Put)(':id'),
+    (0, common_1.UsePipes)(new zod_validation_pipe_1.ZodValidationPipe(WebhookSchemaValidation)),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "update", null);
+__decorate([
+    (0, common_1.Delete)(':id'),
+    __param(0, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", Promise)
+], AppController.prototype, "remove", null);
 exports.AppController = AppController = __decorate([
     (0, common_1.Controller)(),
     __metadata("design:paramtypes", [app_service_1.AppService])

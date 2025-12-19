@@ -17,15 +17,6 @@ export declare const WebhookSchema: import("mongoose").Schema<Webhook, import("m
 }, "id"> & {
     id: string;
 }, {
-    _id?: import("mongoose").SchemaDefinitionProperty<import("mongoose").Types.ObjectId, Webhook, Document<unknown, {}, Webhook, {
-        id: string;
-    }, import("mongoose").ResolveSchemaOptions<import("mongoose").DefaultSchemaOptions>> & Omit<Webhook & Required<{
-        _id: import("mongoose").Types.ObjectId;
-    }> & {
-        __v: number;
-    }, "id"> & {
-        id: string;
-    }> | undefined;
     phone?: import("mongoose").SchemaDefinitionProperty<string, Webhook, Document<unknown, {}, Webhook, {
         id: string;
     }, import("mongoose").ResolveSchemaOptions<import("mongoose").DefaultSchemaOptions>> & Omit<Webhook & Required<{
@@ -36,6 +27,15 @@ export declare const WebhookSchema: import("mongoose").Schema<Webhook, import("m
         id: string;
     }> | undefined;
     message?: import("mongoose").SchemaDefinitionProperty<string, Webhook, Document<unknown, {}, Webhook, {
+        id: string;
+    }, import("mongoose").ResolveSchemaOptions<import("mongoose").DefaultSchemaOptions>> & Omit<Webhook & Required<{
+        _id: import("mongoose").Types.ObjectId;
+    }> & {
+        __v: number;
+    }, "id"> & {
+        id: string;
+    }> | undefined;
+    _id?: import("mongoose").SchemaDefinitionProperty<import("mongoose").Types.ObjectId, Webhook, Document<unknown, {}, Webhook, {
         id: string;
     }, import("mongoose").ResolveSchemaOptions<import("mongoose").DefaultSchemaOptions>> & Omit<Webhook & Required<{
         _id: import("mongoose").Types.ObjectId;

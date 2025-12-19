@@ -1,10 +1,11 @@
-import { Body, Controller, Get, Post, BadRequestException } from '@nestjs/common';
+import { Body, Controller, Get, Post, Put, Delete, Param, UsePipes } from '@nestjs/common';
 import { AppService } from './app.service';
-import { Webhook } from './webhook.schema'; 
+import { Webhook } from './webhook.schema';
 import * as z from 'zod';
+import { ZodValidationPipe } from './zod-validation.pipe';
 
 const WebhookSchemaValidation = z.object({
-  phone: z.string().min(10, 'Phone number is too short').max(12, 'Phone number is too long'),
+  phone: z.string().min(10, 'Phone number is too short').max(12, 'Phone number is too long').regex(/^[0-9]+$/, "Phone number must contain only digits"),
   message: z.string().nonempty('Message cannot be empty'),
 });
 
@@ -24,25 +25,26 @@ export class AppController {
     return this.appService.getStatus();
   }
 
-  
+
   @Get('all')
   async getAllMessages(): Promise<Webhook[]> {
     return this.appService.findAll();
   }
 
   @Post('webhook')
-  async processWebhook(@Body() body: any): Promise<Webhook> { 
-    try {
-      const validatedData = WebhookSchemaValidation.parse(body);
-      
-      const result = await this.appService.processWebhook(validatedData);
+  @UsePipes(new ZodValidationPipe(WebhookSchemaValidation))
+  async processWebhook(@Body() body: WebhookBody) {
+    return this.appService.processWebhook(body);
+  }
 
-      return result;
-    } catch (error) {
-      // Se o erro for do Zod, aparece a mensagem amigável que definimos.
-      const errorMessage = error.issues?.[0]?.message || 'Data validation failed';
-      console.log('Validation error:', errorMessage);
-      throw new BadRequestException('Validation error: ' + errorMessage);
-    }
+  @Put(':id')
+  @UsePipes(new ZodValidationPipe(WebhookSchemaValidation))
+  async update(@Param('id') id: string, @Body() body: WebhookBody) {
+    return this.appService.update(id, body);
+  }
+
+  @Delete(':id')
+  async remove(@Param('id') id: string) {
+    return this.appService.delete(id);
   }
 }
