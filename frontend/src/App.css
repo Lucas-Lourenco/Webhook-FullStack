@@ -1,0 +1,143 @@
+/* 1. Reset e Estrutura Principal */
+:root {
+  --primary-color: #007bff;
+  --success-color: #28a745;
+  --warning-color: #ffc107;
+  --danger-color: #dc3545;
+  --border-color: #dee2e6;
+}
+
+.container {
+  max-width: 1100px; /* Limite máximo para não esticar demais */
+  margin: 0 auto;    /* Centraliza na tela */
+  padding: 20px;
+  width: 95%;        /* Margem de segurança para telas pequenas */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* 2. Cabeçalho */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.header h1 {
+  font-size: 1.8rem;
+  color: #2d3436;
+  margin: 0;
+}
+
+/* 3. Área do Formulário (Híbrido) */
+.edit-area {
+  background: #fdfdfd;
+  border: 1px solid var(--primary-color);
+  padding: 25px;
+  border-radius: 10px;
+  margin-bottom: 35px;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.1);
+}
+
+.edit-area h3 {
+  margin-top: 0;
+  color: #2d3436;
+}
+
+.edit-area form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.edit-area input {
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.edit-area input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.counter {
+  display: block;
+  text-align: right;
+  font-size: 0.8rem;
+  color: #636e72;
+  margin-top: -10px;
+}
+
+/* 4. Tabela com Quebra de Linha */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  border-radius: 8px;
+  overflow: hidden; /* Garante que o border-radius apareça */
+}
+
+th, td {
+  border: 1px solid var(--border-color);
+  padding: 14px 18px;
+  text-align: left;
+}
+
+/* Melhoria crucial: Quebra de linha nas mensagens */
+td {
+  white-space: normal;       /* Permite pular linha */
+  word-wrap: break-word;     /* Quebra palavras longas */
+  overflow-wrap: break-word; 
+  word-break: break-word;
+  line-height: 1.6;          /* Melhora a legibilidade do texto */
+  vertical-align: middle;
+}
+
+/* Definindo larguras fixas para colunas curtas */
+th:nth-child(1), td:nth-child(1) { width: 140px; } /* Coluna Telefone */
+th:nth-child(3), td:nth-child(3) { width: 180px; } /* Coluna Ações */
+
+th {
+  background-color: #f8f9fa;
+  color: #2d3436;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+tbody tr:nth-child(even) { background-color: #fcfcfc; }
+tbody tr:hover { background-color: #f1f7ff; transition: 0.2s; }
+
+/* 5. Botões */
+.btn {
+  padding: 10px 18px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-new { background-color: var(--primary-color); color: white; }
+.btn-new:hover { background-color: #0056b3; transform: translateY(-1px); }
+
+.btn-edit { background-color: var(--warning-color); color: #000; margin-right: 8px; }
+.btn-edit:hover { background-color: #e0a800; }
+
+.btn-delete { background-color: var(--danger-color); color: white; }
+.btn-delete:hover { background-color: #c82333; }
+
+.btn-save { background-color: var(--success-color); color: white; margin-right: 10px; }
+.btn-cancel { background-color: #6c757d; color: white; }
+
+.form-buttons { display: flex; gap: 10px; margin-top: 5px; }

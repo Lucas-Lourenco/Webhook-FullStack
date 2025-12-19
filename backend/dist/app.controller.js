@@ -52,7 +52,7 @@ const z = __importStar(require("zod"));
 const zod_validation_pipe_1 = require("./zod-validation.pipe");
 const WebhookSchemaValidation = z.object({
     phone: z.string().min(10, 'Phone number is too short').max(12, 'Phone number is too long').regex(/^[0-9]+$/, "Phone number must contain only digits"),
-    message: z.string().nonempty('Message cannot be empty'),
+    message: z.string().trim().min(1, 'Message cannot be empty').max(60, 'Message is too long'),
 });
 let AppController = class AppController {
     appService;
@@ -99,17 +99,15 @@ __decorate([
 ], AppController.prototype, "getAllMessages", null);
 __decorate([
     (0, common_1.Post)('webhook'),
-    (0, common_1.UsePipes)(new zod_validation_pipe_1.ZodValidationPipe(WebhookSchemaValidation)),
-    __param(0, (0, common_1.Body)()),
+    __param(0, (0, common_1.Body)(new zod_validation_pipe_1.ZodValidationPipe(WebhookSchemaValidation))),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", Promise)
 ], AppController.prototype, "processWebhook", null);
 __decorate([
     (0, common_1.Put)(':id'),
-    (0, common_1.UsePipes)(new zod_validation_pipe_1.ZodValidationPipe(WebhookSchemaValidation)),
     __param(0, (0, common_1.Param)('id')),
-    __param(1, (0, common_1.Body)()),
+    __param(1, (0, common_1.Body)(new zod_validation_pipe_1.ZodValidationPipe(WebhookSchemaValidation))),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String, Object]),
     __metadata("design:returntype", Promise)

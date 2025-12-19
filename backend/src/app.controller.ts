@@ -6,7 +6,7 @@ import { ZodValidationPipe } from './zod-validation.pipe';
 
 const WebhookSchemaValidation = z.object({
   phone: z.string().min(10, 'Phone number is too short').max(12, 'Phone number is too long').regex(/^[0-9]+$/, "Phone number must contain only digits"),
-  message: z.string().nonempty('Message cannot be empty'),
+  message: z.string().trim().min(1,'Message cannot be empty').max(60, 'Message is too long'),
 });
 
 type WebhookBody = z.infer<typeof WebhookSchemaValidation>;
@@ -32,14 +32,17 @@ export class AppController {
   }
 
   @Post('webhook')
-  @UsePipes(new ZodValidationPipe(WebhookSchemaValidation))
-  async processWebhook(@Body() body: WebhookBody) {
+  async processWebhook(
+    @Body(new ZodValidationPipe(WebhookSchemaValidation)) body: WebhookBody
+  ) {
     return this.appService.processWebhook(body);
   }
 
   @Put(':id')
-  @UsePipes(new ZodValidationPipe(WebhookSchemaValidation))
-  async update(@Param('id') id: string, @Body() body: WebhookBody) {
+  async update(
+    @Param('id') id: string,
+    @Body(new ZodValidationPipe(WebhookSchemaValidation)) body: WebhookBody
+  ) {
     return this.appService.update(id, body);
   }
 
