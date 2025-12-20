@@ -1,16 +1,22 @@
-import { Body, Controller, Get, Post, Put, Delete, Param, UsePipes } from '@nestjs/common';
+import { Body, Controller, Get, Post, Put, Delete, Param } from '@nestjs/common';
 import { AppService } from './app.service';
 import { Webhook } from './webhook.schema';
 import * as z from 'zod';
 import { ZodValidationPipe } from './zod-validation.pipe';
+import { ApiProperty, ApiTags } from '@nestjs/swagger';
 
 const WebhookSchemaValidation = z.object({
   phone: z.string().min(10, 'Phone number is too short').max(12, 'Phone number is too long').regex(/^[0-9]+$/, "Phone number must contain only digits"),
   message: z.string().trim().min(1,'Message cannot be empty').max(60, 'Message is too long'),
 });
 
-type WebhookBody = z.infer<typeof WebhookSchemaValidation>;
-
+class WebhookBody {
+  @ApiProperty()
+  phone: string;
+  @ApiProperty()
+  message: string;
+}
+@ApiTags('Management webhooks')
 @Controller()
 export class AppController {
   constructor(private readonly appService: AppService) { }
