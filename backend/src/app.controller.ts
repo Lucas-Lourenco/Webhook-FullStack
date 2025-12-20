@@ -16,7 +16,7 @@ class WebhookBody {
   @ApiProperty()
   message: string;
 }
-@ApiTags('Management webhooks')
+@ApiTags('Gerenciador de webhooks')
 @Controller()
 export class AppController {
   constructor(private readonly appService: AppService) { }
