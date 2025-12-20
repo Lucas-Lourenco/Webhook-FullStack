@@ -2,9 +2,10 @@ import { useWebhooks } from './hooks/useWebhooks';
 import { WebhookForm } from './components/WebhookForm';
 import { WebhookTable } from './components/WebhookTable';
 import './App.css';
+import { SwaggerButton } from './components/SwaggerButton';
 
 function App() {
-  // Chamamos o nosso Hook personalizado
+  // Chama o Hook personalizado
   const {
     webhooks, showForm, setShowForm, editingId,
     phone, setPhone, message, setMessage,
@@ -35,6 +36,7 @@ function App() {
         onEdit={iniciarEdicao}
         onDelete={handleDelete}
       />
+      <SwaggerButton />
     </div>
   );
 }

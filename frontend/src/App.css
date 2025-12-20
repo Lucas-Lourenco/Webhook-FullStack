@@ -141,3 +141,20 @@ tbody tr:hover { background-color: #f1f7ff; transition: 0.2s; }
 .btn-cancel { background-color: #6c757d; color: white; }
 
 .form-buttons { display: flex; gap: 10px; margin-top: 5px; }
+
+.btn-swagger {
+ 
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 25px auto 0;
+  padding: 10px 16px;
+  width: fit-content;
+  justify-content: center;
+  background-color: #56a123;
+  color: white;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}

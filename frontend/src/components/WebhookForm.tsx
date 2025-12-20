@@ -14,6 +14,8 @@ export function WebhookForm({ editingId, phone, message, setPhone, setMessage, o
       <h3>{editingId ? 'Editando Registro' : 'Simular Novo Webhook'}</h3>
       <form onSubmit={onSubmit}>
         <input 
+          id = "phone"
+          name = "phone"
           type="text" 
           placeholder="Telefone (ex: 11999998888)" 
           value={phone}
@@ -21,6 +23,8 @@ export function WebhookForm({ editingId, phone, message, setPhone, setMessage, o
           required
         />
         <input 
+          id = "message"
+          name = "message"
           type="text" 
           placeholder="Mensagem" 
           value={message}
