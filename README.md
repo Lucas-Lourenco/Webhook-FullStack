@@ -110,6 +110,8 @@ Faça um Fork do projeto
 📝 Licença
 Distribuído sob a licença MIT.
 
+<p align="center"> Desenvolvido com 💙 por <strong>Lucas Lourenço</strong>
+
 
 <p align="center">
   <a href="https://www.linkedin.com/in/lucas-louren%C3%A7o-a88254302/">
