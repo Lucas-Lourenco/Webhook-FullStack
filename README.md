@@ -3,7 +3,7 @@
 Um sistema completo que simula o gerenciamento, monitoramento e persistência de webhooks em tempo real. Projeto demonstrando uma arquitetura Full Stack com frontend em React + Vite, backend em NestJS e validação com Zod, deploy em nuvem e documentação via Swagger.
 
 ## 🔗 Demo e documentação
-- Frontend (Vercel): https://webhook-fullstack.vercel.app/
+- Frontend (Vercel): https://webhook-full-stack.vercel.app/
 - Backend & Swagger: https://webhook-fullstack.onrender.com/api
 
 ## 🛠 Tecnologias
