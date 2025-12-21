@@ -1,98 +1,121 @@
+# 🚀 Webhook Manager - Full Stack
+
+Um sistema completo que simula o gerenciamento, monitoramento e persistência de webhooks em tempo real. Projeto demonstrando uma arquitetura Full Stack com frontend em React + Vite, backend em NestJS e validação com Zod, deploy em nuvem e documentação via Swagger.
+
+## 🔗 Demo e documentação
+- Frontend (Vercel): https://webhook-fullstack.vercel.app/
+- Backend & Swagger: https://webhook-fullstack.onrender.com/api
+
+## 🛠 Tecnologias
+### **Frontend**
+![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![Axios](https://img.shields.io/badge/axios-671ddf?style=for-the-badge&logo=axios&logoColor=white)
+
+### **Backend**
+![NestJS](https://img.shields.io/badge/nestjs-%23E0234E.svg?style=for-the-badge&logo=nestjs&logoColor=white) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![Zod](https://img.shields.io/badge/zod-%233E67B1.svg?style=for-the-badge&logo=zod&logoColor=white) ![Swagger](https://img.shields.io/badge/-Swagger-%2385EA2D?style=for-the-badge&logo=swagger&logoColor=black)
+
+### **Infraestrutura**
+![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white) ![Render](https://img.shields.io/badge/Render-%2346E3B7.svg?style=for-the-badge&logo=render&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB%20Atlas-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white)
+
+## ✨ Funcionalidades
+- Cadastro, listagem, edição e exclusão de webhooks (CRUD)
+- Validação de entrada com Zod
+- Persistência em MongoDB Atlas
+- Documentação interativa via Swagger
+- Interface responsiva e acessível
+
+## 📋 Fluxo da Aplicação
+Este projeto foi estruturado para demonstrar o ciclo completo de uma aplicação Full Stack integrada:
+
+- Captura: O usuário interage com o frontend em React para gerenciar webhooks.
+
+- Processamento: O backend em NestJS recebe as requisições, valida os esquemas com Zod e aplica as regras de negócio.
+
+- Persistência: Os dados são armazenados de forma persistente no cluster do MongoDB Atlas.
+
+- Transparência: Todo o contrato da API é exposto via Swagger, facilitando a integração e auditoria técnica.
+
+## Arquitetura (visão rápida)
+- Frontend: captura dados e consome API REST
+- Backend: valida dados, persiste em MongoDB e expõe endpoints documentados.
+
+## 🧠 Desafios Superados & Aprendizados
+Durante o desenvolvimento, foram resolvidos obstáculos técnicos que enriqueceram a qualidade do projeto:
+
+- Migração para Cloud: Configuração do deploy segregado (Vercel + Render) e ajuste de políticas de CORS para comunicação entre domínios.
+
+- Segurança de Credenciais: Proteção de dados sensíveis e strings de conexão através de Variáveis de Ambiente, garantindo que segredos nunca sejam expostos no GitHub.
+
+- Acessibilidade (UX): Refatoração de componentes de formulário para incluir atributos id e name, eliminando violações de preenchimento automático (Autofill) do navegador.
+
+- Documentação Automatizada: Configuração do Swagger para refletir fielmente os modelos de dados (Schemas) utilizados no banco.
+
+## Instalação e execução local
+
+Pré-requisitos: `Node.js` (LTS) e acesso a um MongoDB (local ou Atlas).
+
+1) Clonar repositório
+
+```bash
+git clone https://github.com/Lucas-Lourenco/Webhook-FullStack.git
+cd Webhook-FullStack
+```
+
+2) Backend
+
+```bash
+cd backend
+npm install
+# criar .env com DATABASE_URL
+npm run start:dev
+```
+
+3) Frontend
+
+```bash
+cd frontend
+npm install
+# criar .env com VITE_API_URL=http://localhost:3000 (ou onde seu backend rodar)
+npm run dev
+```
+
+## Variáveis de ambiente
+- Backend: `DATABASE_URL` (string de conexão MongoDB)
+- Frontend: `VITE_API_URL` (URL pública/ local do backend)
+
+## API / Documentação
+Acesse a documentação interativa do backend via Swagger em `/api` na URL do servidor (ex.: https://webhook-fullstack.onrender.com/api).
+
+## Contribuição
+Contribuições são bem-vindas. Abra issues para bugs/feature requests ou envie PRs com melhorias.
+
+---
+
+## ℹ️ Nota sobre a Performance Inicial (Cold Start)
+Como este é um projeto de portfólio, o Backend está hospedado no plano gratuito do Render. Isso significa que o servidor entra em modo de hibernação após inatividade.
+
+⚠️ A primeira requisição pode levar cerca de 30 a 50 segundos para "acordar" o servidor. As requisições seguintes são instantâneas. Agradeço a compreensão!
+
+🤝 Como contribuir
+Faça um Fork do projeto
+
+- Crie uma Branch para sua Feature (git checkout -b feature/IncrívelFeature)
+
+- Faça o Commit (git commit -m 'Add some IncrívelFeature')
+
+- Faça o Push (git push origin feature/IncrívelFeature)
+
+- Abra um Pull Request
+
+
+📝 Licença
+Distribuído sob a licença MIT.
+
+
 <p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
+  <a href="https://www.linkedin.com/in/lucas-louren%C3%A7o-a88254302/">
+    <img src="https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white" /> 
+  </a> 
+  <a href="https://github.com/Lucas-Lourenco">
+    <img src="https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white" />
+  </a>
 </p>
-
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
-
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
-
-## Description
-
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
-
-## Project setup
-
-```bash
-$ npm install
-```
-
-## Compile and run the project
-
-```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
-```
-
-## Run tests
-
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
-```
-
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
-
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
